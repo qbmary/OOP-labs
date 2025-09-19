@@ -2,6 +2,8 @@
 using System.Globalization;
 using OopLabs.Lab1;
 
+// Тестовый коммит из Visual Studio
+
 namespace OopLabs.Lab1.ConsoleApp
 {
     internal class Program
