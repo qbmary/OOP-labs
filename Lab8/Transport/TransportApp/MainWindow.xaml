@@ -1,0 +1,51 @@
+﻿<Window x:Class="TransportApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Менеджер по транспорту" Height="700" Width="1300">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <Button x:Name="btnLoad" Content="Загрузить файл..." Width="100" Margin="0,0,8,0" Click="BtnLoad_Click"/>
+            <Button x:Name="btnPriceLookup" Content="Поиск цен" Width="100" Margin="0,0,8,0" Click="BtnPriceLookup_Click"/>
+            <Button x:Name="btnEditSeats" Content="Изменить места" Width="100" Margin="0,0,8,0" Click="BtnEditSeats_Click"/>
+            <Button x:Name="btnAdd" Content="Добавить транспорт" Width="140" Margin="0,0,8,0" Click="BtnAdd_Click"/>
+            <TextBlock Margin="16,6,0,0" Text="(Выберите строку для работы)"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgTransports"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  Margin="0,0,0,8">
+            <DataGrid.Resources>
+                <!-- Row style: highlight rows with FreeSeats == 0 -->
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding FreeSeats}" Value="0">
+                            <Setter Property="Background" Value="#FFFFCFCF"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding TransportType}" Width="70"/>
+                <DataGridTextColumn Header="Номер" Binding="{Binding FlightNumber}" Width="50"/>
+                <DataGridTextColumn Header="Откуда" Binding="{Binding Departure}" Width="60"/>
+                <DataGridTextColumn Header="Куда" Binding="{Binding Destination}" Width="60"/>
+                <DataGridTextColumn Header="Свободные места" Binding="{Binding FreeSeats}" Width="110"/>
+                <DataGridTextColumn Header="Цены" Binding="{Binding PricesString}" Width="*"/>
+                <DataGridTextColumn Header="Информация" Binding="{Binding Info}" Width="550"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2" Text="Совет: Выделяются ряды с 0 свободными местами. Воспользуйтесь поиском цен, чтобы проверить стоимость билета." />
+    </Grid>
+</Window>

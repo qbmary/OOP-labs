@@ -1,0 +1,48 @@
+﻿<Window x:Class="Vector3DWpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vector3D Calculator" Height="400" Width="500">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Ввод векторов и числа -->
+        <StackPanel Orientation="Vertical" Grid.Row="0">
+            <TextBlock Text="Вектор 1 (x y z):" Margin="0,0,0,2"/>
+            <TextBox Name="Vector1TextBox" Width="250"/>
+
+            <TextBlock Text="Вектор 2 (x y z) (не обязательно):" Margin="0,5,0,2"/>
+            <TextBox Name="Vector2TextBox" Width="250"/>
+
+            <TextBlock Text="Число (для операций с числом):" Margin="0,5,0,2"/>
+            <TextBox Name="ScalarTextBox" Width="100"/>
+        </StackPanel>
+
+        <!-- Выбор операции -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,10,0,0">
+            <TextBlock Text="Операция:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox Name="OperationComboBox" Width="200">
+                <ComboBoxItem Content="Сложение"/>
+                <ComboBoxItem Content="Вычитание"/>
+                <ComboBoxItem Content="Умножение на число"/>
+                <ComboBoxItem Content="Деление на число"/>
+                <ComboBoxItem Content="Длина вектора"/>
+                <ComboBoxItem Content="Нормализация"/>
+                <ComboBoxItem Content="Скалярное произведение"/>
+                <ComboBoxItem Content="Векторное произведение"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Кнопка вычислить -->
+        <Button Grid.Row="2" Content="Вычислить" Width="120" Height="30" Margin="0,10,0,0"
+                HorizontalAlignment="Left" Click="CalculateButton_Click"/>
+
+        <!-- Результат -->
+        <TextBlock Name="ResultTextBlock" Grid.Row="3" FontWeight="Bold" FontSize="14" 
+                   Foreground="DarkBlue" Margin="0,10,0,0" TextWrapping="Wrap"/>
+    </Grid>
+</Window>

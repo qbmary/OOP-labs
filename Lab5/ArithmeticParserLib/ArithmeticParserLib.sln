@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArithmeticParserLib", "ArithmeticParserLib\ArithmeticParserLib.csproj", "{36011F2E-1051-457B-B803-3C363E9F0FCE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArithmeticParserTests", "ArithmeticParserTests\ArithmeticParserTests.csproj", "{5CDF0D3B-AF8F-46A6-9C1B-8A98DAB2ED5C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArithmeticParserApp", "ArithmeticParserApp\ArithmeticParserApp.csproj", "{CB263FE7-C165-4F5E-95F8-F24EB1D64DCC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36011F2E-1051-457B-B803-3C363E9F0FCE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36011F2E-1051-457B-B803-3C363E9F0FCE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36011F2E-1051-457B-B803-3C363E9F0FCE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36011F2E-1051-457B-B803-3C363E9F0FCE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5CDF0D3B-AF8F-46A6-9C1B-8A98DAB2ED5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5CDF0D3B-AF8F-46A6-9C1B-8A98DAB2ED5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5CDF0D3B-AF8F-46A6-9C1B-8A98DAB2ED5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5CDF0D3B-AF8F-46A6-9C1B-8A98DAB2ED5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CB263FE7-C165-4F5E-95F8-F24EB1D64DCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CB263FE7-C165-4F5E-95F8-F24EB1D64DCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CB263FE7-C165-4F5E-95F8-F24EB1D64DCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CB263FE7-C165-4F5E-95F8-F24EB1D64DCC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C6D48312-EC1F-40BC-9D89-FD52B22513BA}
+	EndGlobalSection
+EndGlobal

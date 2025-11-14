@@ -1,0 +1,95 @@
+﻿<Window x:Class="ApartmentWpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Apartment Manager" Height="600" Width="1000">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая панель: создание квартиры -->
+        <StackPanel Grid.Column="0" VerticalAlignment="Top">
+            <TextBlock FontWeight="Bold" Text="Создать квартиру" Margin="0,0,0,8"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="120" VerticalAlignment="Center">Этаж:</TextBlock>
+                <TextBox x:Name="txtFloor" Width="180" Text="1"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="120" VerticalAlignment="Center">Стиральная машина:</TextBlock>
+                <CheckBox x:Name="chkWashing" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="120" VerticalAlignment="Center">Плита:</TextBlock>
+                <ComboBox x:Name="cmbStove" Width="180"/>
+            </StackPanel>
+
+            <Separator Margin="0,8"/>
+
+            <TextBlock FontWeight="Bold" Text="Добавить комнату" Margin="0,8,0,6"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="70" VerticalAlignment="Center">Площадь:</TextBlock>
+                <TextBox x:Name="txtArea" Width="100" Text="10"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="70" VerticalAlignment="Center">Высота:</TextBlock>
+                <TextBox x:Name="txtHeight" Width="100" Text="3"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="70" VerticalAlignment="Center">Окон:</TextBlock>
+                <TextBox x:Name="txtWindows" Width="100" Text="1"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <TextBlock Width="70" VerticalAlignment="Center">Мебель:</TextBlock>
+                <CheckBox x:Name="chkFurniture" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <Button x:Name="btnAddRoom" Content="Добавить комнату" Width="180" Margin="0,6,0,0"/>
+
+            <TextBlock Text="Комнаты:" Margin="0,8,0,4"/>
+            <ListBox x:Name="lbRooms" Height="120" />
+
+            <Button x:Name="btnCreateApartment" Content="Создать квартиру" Width="180" Margin="0,8,0,0"/>
+
+            <Separator Margin="0,12"/>
+
+            <Button x:Name="btnClearInputs" Content="Очистить ввод" Width="180" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Правая панель -->
+        <StackPanel Grid.Column="2">
+            <TextBlock FontWeight="Bold" Text="Список квартир" Margin="0,0,0,8"/>
+            <DataGrid x:Name="dgApartments" AutoGenerateColumns="False" Height="320" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Этаж" Binding="{Binding Floor}" Width="60"/>
+                    <DataGridTextColumn Header="Комнат" Binding="{Binding RoomsCount}" Width="60"/>
+                    <DataGridTextColumn Header="Площадь, м²" Binding="{Binding TotalArea}" Width="90"/>
+                    <DataGridTextColumn Header="Плита" Binding="{Binding Stove}" Width="80"/>
+                    <DataGridTextColumn Header="Стиральная" Binding="{Binding HasWashingMachine}" Width="90"/>
+                    <DataGridTextColumn Header="Аренда" Binding="{Binding Rent}" Width="90"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button x:Name="btnRemoveApartment" Content="Удалить выделенную" Width="160" Margin="0,0,8,0"/>
+                <Button x:Name="btnShowElectric" Content="Показать электроплиты" Width="160" Margin="0,0,8,0"/>
+                <Button x:Name="btnCountByRooms" Content="Количество по комнатам" Width="200"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button x:Name="btnAverage3" Content="Средняя аренда 3-комн, руб/м²" Width="260" Margin="0,0,8,0"/>
+            </StackPanel>
+
+            <TextBlock Text="Результат:" FontWeight="Bold" Margin="0,12,0,4"/>
+            <TextBox x:Name="txtResult" Height="120" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+    </Grid>
+</Window>
